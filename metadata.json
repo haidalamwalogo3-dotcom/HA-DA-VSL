@@ -1,0 +1,6 @@
+{
+  "name": "HAÏDA VSL",
+  "description": "Agence digitale et studio de production : création de comptes monétisés TikTok, Facebook et YouTube, affiches publicitaires, gestion des réseaux sociaux, sites web professionnels, montage vidéo/photo et tournage de clips.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
