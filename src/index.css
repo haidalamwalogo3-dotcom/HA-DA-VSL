@@ -75,6 +75,69 @@
   background-image: linear-gradient(90deg, #0b43cc 0%, #f27d16 55%, #f7c600 100%);
 }
 
+@keyframes haidaSnowDrift {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18px, 48vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-12px, 110vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes haidaBulbGlow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes haidaStarPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.haida-snowflake {
+  position: absolute;
+  top: -24px;
+  line-height: 1;
+  user-select: none;
+  animation-name: haidaSnowDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.haida-bulb-glow {
+  animation: haidaBulbGlow 2.6s ease-in-out infinite;
+}
+
+.haida-star-pulse {
+  animation: haidaStarPulse 2.4s ease-in-out infinite;
+}
+
+.haida-gold-glow {
+  box-shadow:
+    0 0 0 1px rgba(247, 198, 0, 0.55),
+    0 8px 24px -6px rgba(247, 198, 0, 0.35);
+}
+
+.haida-festive-bar {
+  background-image: linear-gradient(90deg, #b91c1c 0%, #f7c600 50%, #16a34a 100%);
+}
+
 @media print {
   .no-print {
     display: none !important;

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BRAND_LOGO } from '../lib/catalog';
 import { useAuth } from './AuthContext';
+import { SantaHat } from './FestiveDecor';
 
 interface NavbarProps {
   activeView: 'home' | 'portal';
@@ -33,11 +34,14 @@ export function Navbar({
           aria-label="HAÏDA VSL — Retour en haut"
           className="whitespace-nowrap shrink-0 cursor-pointer flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B43CC]"
         >
-          <img
-            src={BRAND_LOGO}
-            alt="HAÏDA VSL — Innover · Créer · Réussir"
-            className="h-10 md:h-12 w-auto object-contain mix-blend-multiply"
-          />
+          <span className="relative inline-flex items-center">
+            <SantaHat className="no-print absolute -top-2.5 -left-2.5 w-6 h-5 md:w-7 md:h-6 -rotate-12 pointer-events-none z-10 drop-shadow-sm" />
+            <img
+              src={BRAND_LOGO}
+              alt="HAÏDA VSL — Innover · Créer · Réussir"
+              className="h-10 md:h-12 w-auto object-contain mix-blend-multiply"
+            />
+          </span>
         </button>
 
         <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#061A5E]/75">

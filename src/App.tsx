@@ -9,6 +9,7 @@ import { AuthProvider } from './components/AuthContext';
 import { ChatWidget } from './components/ChatWidget';
 import { ClientPortal } from './components/ClientPortal';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { FestiveSparklesOverlay, FestiveTopBanner } from './components/FestiveDecor';
 import { Footer } from './components/Footer';
 import { HeroAndServices } from './components/HeroAndServices';
 import { Navbar } from './components/Navbar';
@@ -54,6 +55,8 @@ function HaidaApp() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F7FC] text-[#061A5E]">
+      <FestiveSparklesOverlay />
+      <FestiveTopBanner />
       <Navbar
         activeView={activeView}
         onNavigateHome={scrollToSection}

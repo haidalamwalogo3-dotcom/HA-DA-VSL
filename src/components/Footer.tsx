@@ -1,4 +1,4 @@
-import { MessageCircle, Phone } from 'lucide-react';
+import { MessageCircle, Phone, Sparkles } from 'lucide-react';
 import {
   ADMIN_EMAIL,
   BRAND_LOGO,
@@ -7,6 +7,7 @@ import {
   SECRETARY_PHONE,
   toWhatsAppNumber,
 } from '../lib/catalog';
+import { FestiveGarland, SantaHat } from './FestiveDecor';
 
 interface FooterProps {
   onNavigateHome: (sectionId?: string) => void;
@@ -18,9 +19,11 @@ export function Footer({ onNavigateHome, onOpenPortal, onOpenChat }: FooterProps
   return (
     <footer className="no-print bg-[#061A5E] text-white">
       <div className="h-1 bg-gradient-to-r from-[#0B43CC] via-[#F27D16] to-[#F7C600]" aria-hidden="true" />
-      <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <FestiveGarland />
+      <div className="max-w-[1200px] mx-auto px-5 md:px-8 pt-10 pb-14 grid grid-cols-1 md:grid-cols-12 gap-10">
         <div className="md:col-span-5">
-          <div className="inline-block bg-white px-3 py-2">
+          <div className="relative inline-block bg-white px-3 py-2">
+            <SantaHat className="no-print absolute -top-3 -left-2.5 w-6 h-5 -rotate-12 pointer-events-none z-10 drop-shadow-sm" />
             <img
               src={BRAND_LOGO}
               alt="HAÏDA VSL — Innover · Créer · Réussir"
@@ -117,6 +120,17 @@ export function Footer({ onNavigateHome, onOpenPortal, onOpenChat }: FooterProps
           </button>
           <p className="text-blue-200/70 text-xs pt-2">
             Lundi – Samedi · 09h00 à 20h00 (GMT)
+          </p>
+        </div>
+      </div>
+
+      <div className="border-t border-[#F7C600]/35 bg-[#7F1D1D]/85">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-3 flex items-center justify-center gap-2 text-center">
+          <Sparkles className="w-3.5 h-3.5 text-[#F7C600] shrink-0 haida-star-pulse" aria-hidden="true" />
+          <p className="text-xs font-medium text-white">
+            🎄 Joyeuses Fêtes !{' '}
+            <strong className="text-[#FDE047]">HAÏDA VSL</strong> vous souhaite une bonne et
+            heureuse année 2027 🎉
           </p>
         </div>
       </div>

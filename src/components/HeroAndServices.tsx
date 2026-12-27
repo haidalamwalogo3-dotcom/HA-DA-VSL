@@ -1,4 +1,4 @@
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, MessageCircle, Sparkles } from 'lucide-react';
 import {
   BRAND_PHONES,
   BRAND_POSTER,
@@ -12,6 +12,7 @@ import {
   YOUTUBE_POSTER,
 } from '../lib/catalog';
 import { Currency, ServiceOffer } from '../lib/types';
+import { FestiveGarland, HeroChristmasGarland } from './FestiveDecor';
 import { SafeImage } from './SafeImage';
 
 interface HeroAndServicesProps {
@@ -70,28 +71,50 @@ export function HeroAndServices({
           aria-hidden="true"
         />
         <div
-          className="absolute bottom-0 left-0 right-0 h-1 haida-accent-bar pointer-events-none"
+          className="absolute bottom-0 left-0 right-0 h-1 haida-festive-bar pointer-events-none"
           aria-hidden="true"
         />
 
-        <div className="relative max-w-[1200px] mx-auto px-5 md:px-8 pt-12 pb-14 md:pt-16 md:pb-18">
+        <HeroChristmasGarland />
+
+        <div className="relative max-w-[1200px] mx-auto px-5 md:px-8 pt-6 pb-14 md:pt-8 md:pb-18">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-between py-2">
               <div>
-                <p className="text-xs font-semibold text-[#F7C600] tracking-wide mb-4">
-                  {BRAND_SLOGAN}
-                </p>
-                <h1
-                  className="font-display font-bold tracking-tight text-white leading-[1.06]"
-                  style={{
-                    fontSize: 'clamp(2.25rem, 4.1vw, 3.6rem)',
-                    textWrap: 'balance',
-                  }}
-                >
-                  Créez, monétisez et{' '}
-                  <span className="text-[#F7C600]">boostez</span> votre présence en ligne.
-                </h1>
-                <div className="w-24 h-1 haida-accent-bar mt-5 mb-5" aria-hidden="true" />
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-4">
+                  <p className="text-xs font-semibold text-[#F7C600] tracking-wide">
+                    {BRAND_SLOGAN}
+                  </p>
+                  <span
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-[#B91C1C] border border-[#F7C600]/80 px-2.5 py-0.5"
+                  >
+                    <Sparkles className="w-3 h-3 text-[#F7C600] haida-star-pulse" aria-hidden="true" />
+                    Édition Fêtes 2027
+                  </span>
+                </div>
+                <div className="flex flex-col-reverse sm:flex-row sm:items-center gap-4">
+                  <h1
+                    className="font-display font-bold tracking-tight text-white leading-[1.06] flex-1"
+                    style={{
+                      fontSize: 'clamp(2.1rem, 3.85vw, 3.4rem)',
+                      textWrap: 'balance',
+                    }}
+                  >
+                    Créez, monétisez et{' '}
+                    <span className="text-[#F7C600] drop-shadow-[0_0_14px_rgba(247,198,0,0.45)]">
+                      boostez
+                    </span>{' '}
+                    votre présence en ligne.
+                  </h1>
+                  <div className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full overflow-hidden ring-2 ring-[#F7C600] shadow-xl shadow-red-950/45 bg-[#061A5E] shrink-0 self-start sm:self-center">
+                    <SafeImage
+                      src="/src/assets/images/santa_haida_hero_1798367260675.jpg"
+                      alt="Père Noël souriant HAÏDA VSL"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+                <div className="w-28 h-1 haida-festive-bar mt-5 mb-5" aria-hidden="true" />
                 <p className="text-[16px] leading-[1.65] text-blue-50/90 max-w-xl">
                   HAÏDA VSL accompagne créateurs, artistes et entreprises de bout en bout : comptes
                   monétisés TikTok, Facebook et YouTube, affiches publicitaires, cartes de visite,
@@ -105,14 +128,14 @@ export function HeroAndServices({
                   <button
                     type="button"
                     onClick={() => onSelectServiceToOrder(SERVICES[0])}
-                    className="px-6 py-3.5 text-sm font-bold bg-[#F7C600] text-[#061A5E] hover:bg-[#FFD324] shadow-lg shadow-black/20 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
+                    className="px-6 py-3.5 text-sm font-bold bg-[#F7C600] text-[#061A5E] hover:bg-[#FFD324] haida-gold-glow transition-all duration-200 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
                   >
                     Commander une prestation
                   </button>
                   <button
                     type="button"
                     onClick={onScrollToCatalog}
-                    className="px-5 py-3.5 text-sm font-semibold text-white border border-white/35 hover:bg-white/10 hover:border-[#F7C600]/60 transition-colors duration-200 cursor-pointer whitespace-nowrap"
+                    className="px-5 py-3.5 text-sm font-semibold text-white border border-[#F7C600]/65 hover:bg-white/10 hover:border-[#F7C600] transition-colors duration-200 cursor-pointer whitespace-nowrap"
                   >
                     Voir le catalogue
                   </button>
@@ -160,11 +183,19 @@ export function HeroAndServices({
                   className="hidden sm:block absolute -top-3 -right-3 w-24 h-24 border-t-4 border-r-4 border-[#F7C600] pointer-events-none"
                   aria-hidden="true"
                 />
+                <Sparkles
+                  className="hidden sm:block absolute -top-6 -right-6 w-5 h-5 text-[#F7C600] haida-star-pulse pointer-events-none"
+                  aria-hidden="true"
+                />
                 <div
                   className="hidden sm:block absolute -bottom-3 -left-3 w-24 h-24 border-b-4 border-l-4 border-[#F27D16] pointer-events-none"
                   aria-hidden="true"
                 />
-                <div className="relative bg-white p-2 shadow-2xl shadow-black/35 ring-1 ring-white/40">
+                <Sparkles
+                  className="hidden sm:block absolute -bottom-6 -left-6 w-5 h-5 text-[#F27D16] haida-star-pulse pointer-events-none"
+                  aria-hidden="true"
+                />
+                <div className="relative bg-white p-2 shadow-2xl shadow-black/35 ring-1 ring-[#F7C600]/45">
                   <SafeImage
                     src={BRAND_POSTER}
                     alt="Affiche officielle HAÏDA VSL — Innover, Créer, Réussir"
@@ -210,6 +241,9 @@ export function HeroAndServices({
             </div>
           </div>
         </div>
+        <div className="relative mt-2">
+          <FestiveGarland />
+        </div>
       </section>
 
       <section id="services" className="py-20 md:py-24 border-b border-[#061A5E]/10 haida-grid-light">
@@ -223,9 +257,12 @@ export function HeroAndServices({
                 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[#061A5E]"
                 style={{ textWrap: 'balance' }}
               >
-                Nos expertises réunies sous un seul studio
+                Nos expertises réunies sous un seul{' '}
+                <span className="underline decoration-[#F7C600] decoration-4 underline-offset-4">
+                  studio
+                </span>
               </h2>
-              <div className="w-16 h-1 haida-accent-bar mt-4" aria-hidden="true" />
+              <div className="w-20 h-1 haida-festive-bar mt-4" aria-hidden="true" />
               <p className="mt-4 text-[#061A5E]/70 max-w-2xl leading-relaxed">
                 Choisissez une prestation unique ou combinez plusieurs livrables. Chaque commande
                 inclut un suivi transparent depuis votre espace personnel et un échange direct avec
