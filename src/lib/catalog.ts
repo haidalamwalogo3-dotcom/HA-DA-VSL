@@ -730,6 +730,41 @@ export function formatMoney(amount: number, currency: Currency): string {
   return `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(amount)} FCFA`;
 }
 
+export const PROMO_ACTIVE = true;
+
+const PROMO_XOF_MAP: Record<number, number> = {
+  5000: 3000,
+  10000: 7000,
+  15000: 10000,
+  20000: 13000,
+  25000: 17000,
+  35000: 23000,
+  50000: 33000,
+  65000: 43000,
+  75000: 50000,
+  120000: 80000,
+  150000: 100000,
+  200000: 130000,
+  250000: 165000,
+  450000: 300000,
+};
+
+export function getPromoPrice(originalAmount: number, currency: Currency): number {
+  if (!PROMO_ACTIVE) return originalAmount;
+  if (currency === 'XOF') {
+    if (PROMO_XOF_MAP[originalAmount] !== undefined) {
+      return PROMO_XOF_MAP[originalAmount];
+    }
+    return Math.max(1000, Math.round((originalAmount * 0.66) / 1000) * 1000);
+  }
+  return Math.max(1, Math.round(originalAmount * 0.66));
+}
+
+export function getDiscountPercent(originalAmount: number, promoAmount: number): number {
+  if (!originalAmount || promoAmount >= originalAmount) return 0;
+  return Math.round(((originalAmount - promoAmount) / originalAmount) * 100);
+}
+
 export function generateOrderRef(): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let suffix = '';

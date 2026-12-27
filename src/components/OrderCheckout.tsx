@@ -8,6 +8,7 @@ import {
   formatMoney,
   formatPaymentLabel,
   generateOrderRef,
+  getPromoPrice,
   MOBILE_OPERATORS,
   MobileOperatorId,
   SECRETARY_PHONE,
@@ -343,17 +344,19 @@ export function OrderCheckout({
   const activeTier = service.tiers?.find((t) => t.id === selectedTierId) || service.tiers?.[0];
 
   const addonsObjects = SERVICE_ADDONS.filter((a) => selectedAddons.includes(a.id));
-  const basePrice = activeTier
+  const originalBasePrice = activeTier
     ? currency === 'EUR'
       ? activeTier.priceEur
       : activeTier.priceXof
     : currency === 'EUR'
       ? service.priceEur
       : service.priceXof;
+  const basePrice = getPromoPrice(originalBasePrice, currency);
   const addonsTotal = addonsObjects.reduce(
     (sum, a) => sum + (currency === 'EUR' ? a.priceEur : a.priceXof),
     0,
   );
+  const originalGrandTotal = originalBasePrice + addonsTotal;
   const grandTotal = basePrice + addonsTotal;
 
   const toggleAddon = (id: string) => {
@@ -525,14 +528,18 @@ export function OrderCheckout({
                 className="w-full px-4 py-3 text-sm bg-[#F4F7FC] border border-[#061A5E]/20 text-[#061A5E] focus:outline-none focus:border-[#0B43CC]"
               >
                 {SERVICES.map((item) => {
-                  const minP = currency === 'EUR' ? item.priceEur : item.priceXof;
-                  const maxP = currency === 'EUR' ? item.maxPriceEur : item.maxPriceXof;
+                  const minP = getPromoPrice(
+                    currency === 'EUR' ? item.priceEur : item.priceXof,
+                    currency,
+                  );
+                  const maxRaw = currency === 'EUR' ? item.maxPriceEur : item.maxPriceXof;
+                  const maxP = maxRaw ? getPromoPrice(maxRaw, currency) : undefined;
                   const priceLabel = maxP
                     ? `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(minP)} – ${formatMoney(maxP, currency)}`
                     : formatMoney(minP, currency);
                   return (
                     <option key={item.id} value={item.id}>
-                      {item.index}. {item.title} — {priceLabel}
+                      {item.index}. {item.title} — PROMO {priceLabel}
                     </option>
                   );
                 })}
@@ -546,7 +553,8 @@ export function OrderCheckout({
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {service.tiers.map((tier) => {
                       const isActive = activeTier?.id === tier.id;
-                      const tierPrice = currency === 'EUR' ? tier.priceEur : tier.priceXof;
+                      const oldTierPrice = currency === 'EUR' ? tier.priceEur : tier.priceXof;
+                      const promoTierPrice = getPromoPrice(oldTierPrice, currency);
                       return (
                         <button
                           key={tier.id}
@@ -558,13 +566,23 @@ export function OrderCheckout({
                               : 'border-[#061A5E]/15 bg-white text-[#061A5E] hover:border-[#0B43CC]/50'
                           }`}
                         >
-                          <p className="text-xs font-bold">{tier.label}</p>
+                          <div className="flex items-center justify-between gap-2 mb-1">
+                            <p className="text-xs font-bold">{tier.label}</p>
+                            <span className="bg-[#DC2626] text-white text-[9px] font-extrabold px-1.5 py-0.5 shrink-0">
+                              PROMO
+                            </span>
+                          </div>
                           <p className="text-[11px] text-[#061A5E]/70 mt-0.5 leading-snug">
                             {tier.description}
                           </p>
-                          <p className="font-mono tabular-nums text-sm font-semibold text-[#0B43CC] mt-2">
-                            {formatMoney(tierPrice, currency)}
-                          </p>
+                          <div className="mt-2">
+                            <span className="block font-mono tabular-nums text-[11px] text-red-600 line-through">
+                              {formatMoney(oldTierPrice, currency)}
+                            </span>
+                            <span className="block font-mono tabular-nums text-sm font-extrabold text-emerald-700">
+                              {formatMoney(promoTierPrice, currency)}
+                            </span>
+                          </div>
                         </button>
                       );
                     })}
@@ -840,9 +858,14 @@ export function OrderCheckout({
                   </p>
                   <p className="text-xs text-blue-200/80 mt-0.5">{service.turnaround}</p>
                 </div>
-                <span className="font-mono tabular-nums text-white whitespace-nowrap">
-                  {formatMoney(basePrice, currency)}
-                </span>
+                <div className="text-right shrink-0">
+                  <span className="block font-mono tabular-nums text-xs text-red-300 line-through">
+                    {formatMoney(originalBasePrice, currency)}
+                  </span>
+                  <span className="block font-mono tabular-nums font-bold text-[#4ADE80] whitespace-nowrap">
+                    {formatMoney(basePrice, currency)}
+                  </span>
+                </div>
               </div>
 
               {addonsObjects.map((addon) => (
@@ -855,11 +878,21 @@ export function OrderCheckout({
               ))}
             </div>
 
-            <div className="py-6 flex items-baseline justify-between gap-4">
-              <span className="text-sm text-blue-100">Total estimé</span>
-              <span className="font-mono tabular-nums text-3xl font-semibold text-[#F7C600]">
-                {formatMoney(grandTotal, currency)}
-              </span>
+            <div className="py-6 flex items-end justify-between gap-4">
+              <div>
+                <span className="inline-block bg-[#DC2626] text-white text-[10px] font-extrabold px-2 py-0.5 mb-1">
+                  PROMO FÊTES
+                </span>
+                <span className="block text-sm text-blue-100">Total estimé</span>
+              </div>
+              <div className="text-right">
+                <span className="block font-mono tabular-nums text-sm text-red-300 line-through">
+                  {formatMoney(originalGrandTotal, currency)}
+                </span>
+                <span className="font-mono tabular-nums text-3xl font-extrabold text-[#4ADE80]">
+                  {formatMoney(grandTotal, currency)}
+                </span>
+              </div>
             </div>
 
             <div className="text-xs text-blue-200/85 space-y-1.5 mb-6">
