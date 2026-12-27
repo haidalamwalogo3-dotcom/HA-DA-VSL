@@ -1,4 +1,4 @@
-import { Phone } from 'lucide-react';
+import { MessageCircle, Phone } from 'lucide-react';
 import {
   BRAND_PHONES,
   BRAND_SLOGAN,
@@ -6,6 +6,7 @@ import {
   SECRETARY_PHONE,
   TEAM_ACTION_PHOTO,
   TEAM_PHOTO,
+  toWhatsAppNumber,
 } from '../lib/catalog';
 import { SafeImage } from './SafeImage';
 
@@ -87,10 +88,12 @@ export function AboutSection({ onOpenChat }: AboutSectionProps) {
                 {BRAND_PHONES.map((phone) => (
                   <a
                     key={phone}
-                    href={`tel:${phone.replace(/-/g, '')}`}
+                    href={`https://wa.me/${toWhatsAppNumber(phone)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 hover:text-[#F7C600] transition-colors"
                   >
-                    <Phone className="w-3 h-3 text-[#F7C600]" />
+                    <MessageCircle className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
                     <span>{phone}</span>
                   </a>
                 ))}

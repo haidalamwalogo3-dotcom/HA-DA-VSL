@@ -9,7 +9,7 @@ import {
   serverTimestamp,
   writeBatch,
 } from 'firebase/firestore';
-import { MessageSquare, Send, X } from 'lucide-react';
+import { MessageCircle, MessageSquare, Send, X } from 'lucide-react';
 import {
   ADMIN_EMAIL,
   BRAND_PHONES,
@@ -233,10 +233,13 @@ export function ChatWidget({ isOpen, onToggle }: ChatWidgetProps) {
                 {BRAND_PHONES.map((phone) => (
                   <a
                     key={phone}
-                    href={`tel:${phone.replace(/-/g, '')}`}
-                    className="block w-full text-center px-4 py-2.5 text-xs font-bold font-mono tabular-nums bg-[#061A5E] text-white hover:bg-[#0B43CC] transition-colors"
+                    href={`https://wa.me/${toWhatsAppNumber(phone)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-1.5 w-full text-center px-4 py-2.5 text-xs font-bold font-mono tabular-nums bg-[#061A5E] text-white hover:bg-[#0B43CC] transition-colors"
                   >
-                    Appeler : {phone}
+                    <MessageCircle className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
+                    <span>WhatsApp : {phone}</span>
                   </a>
                 ))}
                 <a

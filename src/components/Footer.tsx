@@ -30,8 +30,8 @@ export function Footer({ onNavigateHome, onOpenPortal, onOpenChat }: FooterProps
           <p className="mt-3 text-xs font-semibold text-[#F7C600]">{BRAND_SLOGAN}</p>
           <p className="mt-3 text-sm text-blue-100/80 max-w-sm leading-relaxed">
             Studio digital et production audiovisuelle. Monétisation TikTok, Facebook et YouTube,
-            publicité radio et sur nos pages, stratégies marketing, formations IA, décoration
-            d’événements, shooting photo, affiches, sites web, apps et tournage de clips.
+            publicité radio et sur nos pages, stratégies marketing, formations IA, décoration et
+            animation de cérémonies, shooting photo, affiches, sites web, apps et tournage de clips.
           </p>
           <div className="mt-4 space-y-2 text-xs text-blue-100">
             <a
@@ -49,10 +49,12 @@ export function Footer({ onNavigateHome, onOpenPortal, onOpenChat }: FooterProps
               {BRAND_PHONES.map((phone) => (
                 <a
                   key={phone}
-                  href={`tel:${phone.replace(/-/g, '')}`}
+                  href={`https://wa.me/${toWhatsAppNumber(phone)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5" />
+                  <MessageCircle className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
                   {phone}
                 </a>
               ))}

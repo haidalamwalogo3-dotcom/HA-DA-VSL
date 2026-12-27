@@ -1,4 +1,4 @@
-import { ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import {
   BRAND_PHONES,
   BRAND_POSTER,
@@ -129,19 +129,24 @@ export function HeroAndServices({
                     <span>Commandes WhatsApp · Secrétariat :</span>
                     <span className="font-mono tabular-nums">{SECRETARY_PHONE}</span>
                   </a>
-                  <span className="inline-flex items-center gap-1.5 font-medium text-[#F7C600]">
-                    <Phone className="w-3.5 h-3.5" />
+                  <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 font-medium text-[#F7C600]">
                     <a
-                      href={`tel:${BRAND_PHONES[0].replace(/-/g, '')}`}
-                      className="font-mono tabular-nums hover:text-white transition-colors"
+                      href={`https://wa.me/${toWhatsAppNumber(BRAND_PHONES[0])}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono tabular-nums hover:text-white transition-colors"
                     >
+                      <MessageCircle className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
                       {BRAND_PHONES[0]}
                     </a>
                     <span aria-hidden="true">·</span>
                     <a
-                      href={`tel:${BRAND_PHONES[1].replace(/-/g, '')}`}
-                      className="font-mono tabular-nums hover:text-white transition-colors"
+                      href={`https://wa.me/${toWhatsAppNumber(BRAND_PHONES[1])}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono tabular-nums hover:text-white transition-colors"
                     >
+                      <MessageCircle className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
                       {BRAND_PHONES[1]}
                     </a>
                   </span>
@@ -290,15 +295,16 @@ export function HeroAndServices({
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             {SERVICES.map((service, idx) => {
-              const isEventSpotlight = service.id === 'decor-evenement';
+              const isEventSpotlight =
+                service.id === 'decor-evenement' ||
+                service.id === 'animation-ceremonie';
               const isCorporateSpotlight =
                 service.id === 'formation-ia' ||
                 service.id === 'strategie-marketing';
               const isAdSpotlight =
                 service.id === 'pub-radio' || service.id === 'pub-pages';
-              const colSpan = isEventSpotlight
-                ? 'md:col-span-12'
-                : isCorporateSpotlight || isAdSpotlight
+              const colSpan =
+                isEventSpotlight || isCorporateSpotlight || isAdSpotlight
                   ? 'md:col-span-6'
                   : idx === 0 || idx === 3
                     ? 'md:col-span-7'
@@ -317,34 +323,37 @@ export function HeroAndServices({
                 return (
                   <article
                     key={service.id}
-                    className={`${colSpan} relative bg-white text-[#061A5E] border border-[#F27D16]/30 overflow-hidden grid grid-cols-1 md:grid-cols-12 group shadow-md hover:shadow-2xl hover:shadow-[#061A5E]/12 transition-all duration-200`}
+                    className={`${colSpan} relative bg-white text-[#061A5E] border border-[#F27D16]/30 overflow-hidden flex flex-col justify-between group shadow-md hover:shadow-2xl hover:shadow-[#061A5E]/12 transition-all duration-200`}
                   >
-                    <div
-                      className="md:col-span-12 h-1.5 w-full bg-gradient-to-r from-[#061A5E] via-[#F27D16] to-[#F7C600]"
-                      aria-hidden="true"
-                    />
-                    <div className="md:col-span-6 aspect-[16/9] md:aspect-auto md:h-full overflow-hidden bg-[#061A5E]">
-                      <SafeImage
-                        src={service.imageUrl}
-                        alt={service.title}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    <div>
+                      <div
+                        className="h-1.5 w-full bg-gradient-to-r from-[#061A5E] via-[#F27D16] to-[#F7C600]"
+                        aria-hidden="true"
                       />
-                    </div>
-                    <div className="md:col-span-6 p-6 md:p-9 flex flex-col justify-between">
-                      <div>
+                      <div className="aspect-[16/9] w-full overflow-hidden bg-[#061A5E]">
+                        <SafeImage
+                          src={service.imageUrl}
+                          alt={service.title}
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                      <div className="p-6 md:p-8 pb-0">
                         <div className="flex items-center justify-between gap-4 text-xs text-[#061A5E]/65 mb-3">
                           <span className="font-mono tabular-nums font-semibold text-[#F27D16]">
-                            {service.index}. · Mariage, anniversaire, baptême, conférence &amp; concert
+                            {service.index}. ·{' '}
+                            {service.id === 'decor-evenement'
+                              ? 'Mariage, anniversaire, baptême & concert'
+                              : 'Art, mariage, conférence & sport'}
                           </span>
                           <span>{service.turnaround}</span>
                         </div>
-                        <h3 className="font-display text-2xl md:text-3xl font-bold tracking-tight text-[#061A5E] leading-snug">
+                        <h3 className="font-display text-2xl font-bold tracking-tight text-[#061A5E] leading-snug">
                           {service.title}
                         </h3>
-                        <p className="mt-3 text-sm text-[#061A5E]/78 leading-relaxed">
+                        <p className="mt-2.5 text-sm text-[#061A5E]/78 leading-relaxed">
                           {service.summary}
                         </p>
-                        <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 text-xs text-[#061A5E]/85">
+                        <ul className="mt-4 space-y-1.5 text-xs text-[#061A5E]/85">
                           {service.deliverables.map((item) => (
                             <li key={item} className="flex items-start gap-2">
                               <span className="text-[#F27D16] font-bold mt-0.5">—</span>
@@ -353,26 +362,28 @@ export function HeroAndServices({
                           ))}
                         </ul>
                       </div>
-                      <div className="mt-7 pt-5 border-t border-[#061A5E]/12 flex flex-wrap items-center justify-between gap-4">
-                        <div>
-                          <span className="block text-[11px] text-[#061A5E]/60">
-                            {maxPrice ? 'De' : 'À partir de'}
-                          </span>
-                          <span className="font-mono tabular-nums text-xl font-semibold text-[#061A5E]">
-                            {maxPrice
-                              ? `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(price)} – ${formatMoney(maxPrice, currency)}`
-                              : formatMoney(price, currency)}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => onSelectServiceToOrder(service)}
-                          className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold bg-[#061A5E] text-white hover:bg-[#0B43CC] transition-colors cursor-pointer whitespace-nowrap"
-                        >
-                          Réserver un décor
-                          <ArrowUpRight className="w-4 h-4" />
-                        </button>
+                    </div>
+                    <div className="mx-6 md:mx-8 mt-6 mb-6 md:mb-8 pt-5 border-t border-[#061A5E]/12 flex flex-wrap items-center justify-between gap-4">
+                      <div>
+                        <span className="block text-[11px] text-[#061A5E]/60">
+                          {maxPrice ? 'De' : 'À partir de'}
+                        </span>
+                        <span className="font-mono tabular-nums text-xl font-semibold text-[#061A5E]">
+                          {maxPrice
+                            ? `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(price)} – ${formatMoney(maxPrice, currency)}`
+                            : formatMoney(price, currency)}
+                        </span>
                       </div>
+                      <button
+                        type="button"
+                        onClick={() => onSelectServiceToOrder(service)}
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold bg-[#061A5E] text-white hover:bg-[#0B43CC] transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        {service.id === 'decor-evenement'
+                          ? 'Réserver un décor'
+                          : 'Réserver un animateur'}
+                        <ArrowUpRight className="w-4 h-4" />
+                      </button>
                     </div>
                   </article>
                 );

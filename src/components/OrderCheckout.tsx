@@ -13,6 +13,7 @@ import {
   SECRETARY_PHONE,
   SERVICE_ADDONS,
   SERVICES,
+  toWhatsAppNumber,
 } from '../lib/catalog';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { Currency, ServiceOffer } from '../lib/types';
@@ -240,6 +241,24 @@ const BRIEF_HELPERS: Record<
       {
         label: 'Conférence / concert',
         text: 'Je souhaite une scénographie et décoration professionnelle pour une conférence, un gala ou un concert.',
+      },
+    ],
+  },
+  'animation-ceremonie': {
+    placeholder:
+      'Ex. Type d’événement (mariage, événement artistique, conférence, animation sportive...), date, lieu et durée souhaitée.',
+    suggestions: [
+      {
+        label: 'Mariage / cérémonie',
+        text: 'Je souhaite réserver un animateur / maître de cérémonie professionnel pour mon mariage.',
+      },
+      {
+        label: 'Événement artistique',
+        text: 'Je veux un animateur dynamique pour présenter et animer mon événement artistique ou concert.',
+      },
+      {
+        label: 'Conférence / sport',
+        text: 'Je souhaite un animateur professionnel pour une conférence ou une animation sportive.',
       },
     ],
   },
@@ -780,12 +799,28 @@ export function OrderCheckout({
                     />
                   </div>
                 </div>
-                <p className="text-[11px] text-[#061A5E]/70 leading-relaxed">
-                  Transfert {activeOperator.label} vers nos lignes officielles :{' '}
-                  <strong className="font-mono tabular-nums text-[#061A5E]">
-                    {BRAND_PHONES.join(' / ')}
-                  </strong>
-                  . Indiquez la référence reçue si le transfert est déjà effectué.
+                <p className="text-[11px] text-[#061A5E]/70 leading-relaxed flex flex-wrap items-center gap-x-1.5 gap-y-1">
+                  <span>Transfert {activeOperator.label} vers nos lignes officielles :</span>
+                  <a
+                    href={`https://wa.me/${toWhatsAppNumber(BRAND_PHONES[0])}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono tabular-nums font-bold text-[#061A5E] hover:text-[#15803D] transition-colors"
+                  >
+                    <MessageCircle className="w-3 h-3 text-[#25D366] shrink-0" />
+                    {BRAND_PHONES[0]}
+                  </a>
+                  <span>/</span>
+                  <a
+                    href={`https://wa.me/${toWhatsAppNumber(BRAND_PHONES[1])}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono tabular-nums font-bold text-[#061A5E] hover:text-[#15803D] transition-colors"
+                  >
+                    <MessageCircle className="w-3 h-3 text-[#25D366] shrink-0" />
+                    {BRAND_PHONES[1]}
+                  </a>
+                  <span>. Indiquez la référence reçue si le transfert est déjà effectué.</span>
                 </p>
               </div>
             </div>

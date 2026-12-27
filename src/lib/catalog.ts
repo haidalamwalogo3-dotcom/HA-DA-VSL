@@ -523,6 +523,51 @@ export const SERVICES: ServiceOffer[] = [
     imageUrl: '/src/assets/images/service_decor_evenement_1798039372506.jpg',
     featured: true,
   },
+  {
+    id: 'animation-ceremonie',
+    index: '13',
+    category: 'clips',
+    title: 'Animation de cérémonies & événements',
+    shortTitle: 'Animation cérémonies',
+    summary:
+      'Maîtres de cérémonie et animateurs professionnels pour dynamiser tous vos rendez-vous : événements artistiques, mariages, conférences, animations sportives, galas et cérémonies officielles.',
+    deliverables: [
+      'Animation micro dynamique adaptée à votre public et votre protocole',
+      'Préparation du conducteur et coordination des temps forts',
+      'Interaction fluide avec les invités, artistes et intervenants',
+      'Tenue professionnelle et présence scénique soignée',
+    ],
+    turnaround: 'Sur réservation (devis rapide)',
+    priceEur: 76,
+    priceXof: 50000,
+    maxPriceEur: 381,
+    maxPriceXof: 250000,
+    tiers: [
+      {
+        id: 'anim-privee',
+        label: 'Fête privée & baptême',
+        description: 'Anniversaire, baptême ou réception conviviale',
+        priceEur: 76,
+        priceXof: 50000,
+      },
+      {
+        id: 'anim-mariage-conf',
+        label: 'Mariage, art & conférence',
+        description: 'Mariage, événement artistique, séminaire ou panel',
+        priceEur: 183,
+        priceXof: 120000,
+      },
+      {
+        id: 'anim-sport-gala',
+        label: 'Sport, gala & grand public',
+        description: 'Animation sportive, concert, festival ou tournée',
+        priceEur: 381,
+        priceXof: 250000,
+      },
+    ],
+    imageUrl: '/src/assets/images/service_animation_ceremonie_1798366268254.jpg',
+    featured: true,
+  },
 ];
 
 export const SERVICE_ADDONS: ServiceAddon[] = [
